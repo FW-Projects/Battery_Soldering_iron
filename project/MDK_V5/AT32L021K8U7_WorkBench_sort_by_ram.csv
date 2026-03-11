@@ -1,0 +1,5 @@
+File_name,ram_percent,ram,flash,Code,RO_data,RW_data,ZI_data
+startup_at32l021.o,76.570290%,1536,244,56,188,0,1536
+lto-llvm-b208cc.o,13.858425%,278,7357,7320,32,5,273
+c_p.l,4.785643%,96,976,976,0,0,96
+libspace.o,4.785643%,96,8,8,0,0,96
