@@ -39,6 +39,10 @@
 #include "Soldering_handle.h"
 #include "adc_filter.h"
 #include "output_handle.h"
+#include "key_handle.h"
+#include "potentiometer_handle.h"
+#include "perf_counter.h"
+#include "EventRecorder.h"
 /* add user code end private includes */
 
 /* private typedef -----------------------------------------------------------*/
@@ -60,12 +64,16 @@
 /* private variables ---------------------------------------------------------*/
 /* add user code begin private variables */
 
+
+
 /* add user code end private variables */
 
 /* private function prototypes --------------------------------------------*/
 /* add user code begin function prototypes */
 void feed_dog_task(void);
 void output_task(void);
+void key_task(void);
+void pot_task(void);
 /* add user code end function prototypes */
 
 /* private user code ---------------------------------------------------------*/
@@ -111,10 +119,18 @@ int main(void)
   /* add user code begin 2 */
 	tmt_init();
   tmt.create(feed_dog_task, FEED_DOG_TIME);
+  tmt.create(key_task, KEY_HANDLE_TIME);
+  tmt.create(output_task, OUTPUT_HANDLE_TIME);
+  tmt.create(pot_task, POT_TASK_TIME);
   filter_init(&hot_adc, ADC_CHANNEL_2);
   Solderingiron_Init(&sFW_t);
-  PID_Init(&pid_210, 5, 1, 1, 900);
-//  tmr_channel_value_set(TMR3, TMR_SELECT_CHANNEL_3, 0);
+   init_cycle_counter(true);
+  EventRecorderInitialize(0, 1);
+  PID_Init(&pid_210, 200, 1, 10, 9999);
+  
+   /* ---- 1. 初始化电位器，输出范围0~100（百分比） ---- */
+    potentiometer_init(&pot_volume, 100, 450);
+	
   /* add user code end 2 */
 
   while(1)
@@ -140,5 +156,23 @@ void feed_dog_task(void)
 //  	 wdt_enable();
   }
   wdt_counter_reload();
+}
+
+
+void key_task(void)
+{
+	key_handle();
+}
+
+void output_task(void)
+{
+	output_handle();
+	
+}
+
+void pot_task(void)
+{
+	pot_handle();
+	
 }
   /* add user code end 4 */

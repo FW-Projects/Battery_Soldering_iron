@@ -75,8 +75,8 @@
   *         - ahbclk              = 40000000
   *         - apb1div             = 1
   *         - apb1clk             = 40000000
-  *         - apb2div             = 1
-  *         - apb2clk             = 40000000
+  *         - apb2div             = 2
+  *         - apb2clk             = 20000000
   *         - pll_ns              = 160
   *         - pll_ms              = 1
   *         - pll_fr              = 16
@@ -122,7 +122,7 @@ void wk_system_clock_config(void)
   crm_ahb_div_set(CRM_AHB_DIV_1);
 
   /* config apb2clk */
-  crm_apb2_div_set(CRM_APB2_DIV_1);
+  crm_apb2_div_set(CRM_APB2_DIV_2);
 
   /* config apb1clk */
   crm_apb1_div_set(CRM_APB1_DIV_1);

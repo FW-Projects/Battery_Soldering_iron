@@ -64,7 +64,7 @@ void wk_tmr3_init(void)
   tmr_cnt_dir_set(TMR3, TMR_COUNT_UP);
   tmr_clock_source_div_set(TMR3, TMR_CLOCK_DIV1);
   tmr_period_buffer_enable(TMR3, FALSE);
-  tmr_base_init(TMR3, 999, 399);
+  tmr_base_init(TMR3, 9999, 79);
 
   /* configure primary mode settings */
   tmr_sub_sync_mode_set(TMR3, FALSE);

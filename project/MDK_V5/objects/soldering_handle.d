@@ -1,4 +1,6 @@
 ./objects/soldering_handle.o: ..\app\Soldering_handle.c \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_common.h \
+  RTE\_AT32L021K8U7_WorkBench\Pre_Include_Global.h \
   ..\app\Soldering_handle.h \
   ..\..\libraries\cmsis\cm0plus\device_support\at32l021.h \
   ..\..\libraries\cmsis\cm0plus\core_support\core_cm0plus.h \

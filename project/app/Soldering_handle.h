@@ -11,11 +11,24 @@
  */
 
 
+#define OPEN 1
+
+#define CLOSE 0
+
+
+#define SUB_HOT 0
+#define ADD_HOT 1
+#define PID_HOT 2
+
 typedef struct
 {
 	float set_temp;
+	float last_set_temp;
 	float actual_temp;
 	float pwm_out;
+	bool switch_flag;
+	bool flink_flag;
+	uint8_t hot_state;
 } handle_parameter_t;
 
 

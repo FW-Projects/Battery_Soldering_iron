@@ -1,4 +1,6 @@
-./objects/at32l021_int.o: ..\src\at32l021_int.c ..\inc\at32l021_int.h \
+./objects/at32l021_int.o: ..\src\at32l021_int.c \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_common.h \
+  RTE\_AT32L021K8U7_WorkBench\Pre_Include_Global.h ..\inc\at32l021_int.h \
   ..\..\libraries\cmsis\cm0plus\device_support\at32l021.h \
   ..\..\libraries\cmsis\cm0plus\core_support\core_cm0plus.h \
   ..\..\libraries\cmsis\cm0plus\device_support\system_at32l021.h \
@@ -12,4 +14,7 @@
   ..\..\libraries\drivers\inc\at32l021_flash.h \
   ..\..\libraries\drivers\inc\at32l021_wdt.h \
   ..\..\libraries\drivers\inc\at32l021_misc.h ..\inc\wk_system.h \
-  ..\app\output_handle.h ..\app\Soldering_handle.h ..\system\tmt.h
+  ..\app\output_handle.h ..\app\Soldering_handle.h ..\system\tmt.h \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perf_counter.h \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_port_default.h \
+  ..\..\libraries\cmsis\cm0plus\core_support\cmsis_compiler.h

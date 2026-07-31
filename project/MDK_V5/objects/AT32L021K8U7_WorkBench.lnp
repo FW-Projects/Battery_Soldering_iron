@@ -20,9 +20,17 @@
 ".\objects\startup_at32l021.o"
 ".\objects\output_handle.o"
 ".\objects\soldering_handle.o"
+".\objects\key_handle.o"
+".\objects\potentiometer_handle.o"
+".\objects\key.o"
 ".\objects\pid_operation.o"
 ".\objects\tmt.o"
 ".\objects\adc_filter.o"
+".\objects\retarget_io.o"
+".\objects\eventrecorder.o"
+".\objects\perf_counter.o"
+".\objects\perfc_port_default.o"
+".\objects\systick_wrapper_gnu.o"
 --strict --scatter ".\objects\AT32L021K8U7_WorkBench.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

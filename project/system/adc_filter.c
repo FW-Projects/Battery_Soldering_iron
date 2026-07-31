@@ -34,6 +34,7 @@ uint8_t filter_init(filter_t * filter,adc_channel_select_type adc_channel)
 }
 
 
+
 uint16_t get_adcval(adc_channel_select_type adc_channel)
 {
     adc_ordinary_channel_set(ADC1, adc_channel, 1,
@@ -43,6 +44,33 @@ uint16_t get_adcval(adc_channel_select_type adc_channel)
     while (!adc_flag_get(ADC1, ADC_CCE_FLAG));								 
 
     return adc_ordinary_conversion_data_get(ADC1);							 
+}
+
+
+/*
+*获取adc平均值
+*adc_channel：要获取的通道
+*times：总次数
+*去掉第一和最后一个数据再取平均值。
+*/
+
+uint16_t get_adcval_average(adc_channel_select_type adc_channel, uint8_t times)
+{
+    uint16_t adc_val[times] ;
+    uint32_t adc_valsum = 0;
+    uint8_t cut;
+
+    for (cut = 0; cut < times; cut++)							//多次获取adc的值
+    {
+        adc_val[cut] = get_adcval(adc_channel);
+    }
+
+    for (cut = 1; cut < times - 1; cut++)						//去掉第一次和最后一次的值
+    {
+        adc_valsum += adc_val[cut];
+    }
+
+    return adc_valsum / (times - 2);						//返回平均值
 }
 
 uint32_t move_average_filter(filter_t *filter)

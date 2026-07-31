@@ -10,7 +10,9 @@
     </MCUInfo>
     <ADC1>
         <Mode>
+            <ModeSub name="IN0" value="TRUE"/>
             <ModeSub name="IN2" value="TRUE"/>
+            <ModeSub name="VDDA" value="TRUE"/>
         </Mode>
         <Parameters>
             <ParametersSub name="Channel_OrdinarySequence_1" value="ADC_CHANNEL_2"/>
@@ -36,8 +38,8 @@
             <ModeSub name="Activated" value="TRUE"/>
         </Mode>
         <Parameters>
-            <ParametersSub name="DividerValue" value="399"/>
-            <ParametersSub name="Period" value="999"/>
+            <ParametersSub name="DividerValue" value="79"/>
+            <ParametersSub name="Period" value="9999"/>
             <ParametersSub name="OCMode_3" value="TMR_OUTPUT_CONTROL_PWM_MODE_B"/>
             <ParametersSub name="OCPolarity_3" value="TMR_OUTPUT_ACTIVE_LOW"/>
         </Parameters>
@@ -57,6 +59,18 @@
         <ADC1_IRQHandler>0;0;0;0;0</ADC1_IRQHandler>
         <TMR3_GLOBAL_IRQHandler>0;0;0;0;0</TMR3_GLOBAL_IRQHandler>
     </NVIC>
+    <GPIO>
+        <Signal SignalName="GPIO_Output" PinName="PA7">
+            <Parameters name="Label" value="LED_OUT"/>
+        </Signal>
+        <Signal SignalName="GPIO_Output" PinName="PA10">
+            <Parameters name="Label" value="EN"/>
+        </Signal>
+        <Signal SignalName="GPIO_Input" PinName="PB5">
+            <Parameters name="GPIO_PullType_Set" value="GPIO_PULL_UP"/>
+            <Parameters name="Label" value="kEY1"/>
+        </Signal>
+    </GPIO>
     <ClockConfiguration>
         <rtcsel>0</rtcsel>
         <hext>8.000000</hext>
@@ -70,21 +84,27 @@
         <sclkselect>1</sclkselect>
         <ahbdiv>1</ahbdiv>
         <apb1div>1</apb1div>
-        <apb2div>1</apb2div>
+        <apb2div>2</apb2div>
         <hicktosclk>0</hicktosclk>
         <clkout>0</clkout>
         <clkoutdiv>1</clkoutdiv>
-        <adcdiv>4</adcdiv>
+        <adcdiv>2</adcdiv>
         <usart1clocksel>0</usart1clocksel>
         <usart2clocksel>0</usart2clocksel>
         <i2c1clocksel>0</i2c1clocksel>
         <systicsel>1</systicsel>
     </ClockConfiguration>
     <PINInfo>
+        <PinSub pinname="PA0" signalname="ADC1_IN0" signaltype="3"/>
         <PinSub pinname="PA2" signalname="ADC1_IN2" signaltype="3"/>
+        <PinSub pinname="PA7" signalname="GPIO_Output" signaltype="3"/>
         <PinSub pinname="PB0" signalname="TMR3_CH3" signaltype="3"/>
+        <PinSub pinname="PA10" signalname="GPIO_Output" signaltype="3"/>
+        <PinSub pinname="PA11" signalname="GPIO_Output" signaltype="3"/>
+        <PinSub pinname="PA12" signalname="GPIO_Output" signaltype="3"/>
         <PinSub pinname="PA13" signalname="DEBUG_SWDIO" signaltype="2"/>
         <PinSub pinname="PA14" signalname="DEBUG_SWCLK" signaltype="2"/>
+        <PinSub pinname="PB5" signalname="GPIO_Input" signaltype="3"/>
     </PINInfo>
     <ProjectInfomation>
         <ProjectName>AT32L021K8U7_WorkBench</ProjectName>

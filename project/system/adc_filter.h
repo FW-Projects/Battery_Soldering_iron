@@ -21,4 +21,5 @@ extern filter_t hot_adc;
 uint16_t get_adcval(adc_channel_select_type adc_channel);
 uint32_t move_average_filter(filter_t *filter);
 uint8_t filter_init(filter_t * filter,adc_channel_select_type adc_channel);
+uint16_t get_adcval_average(adc_channel_select_type adc_channel, uint8_t times);
 #endif

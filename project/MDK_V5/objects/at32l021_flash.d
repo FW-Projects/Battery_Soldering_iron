@@ -1,4 +1,6 @@
 ./objects/at32l021_flash.o: ..\..\libraries\drivers\src\at32l021_flash.c \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_common.h \
+  RTE\_AT32L021K8U7_WorkBench\Pre_Include_Global.h \
   ..\inc\at32l021_conf.h ..\..\libraries\drivers\inc\at32l021_crm.h \
   ..\..\libraries\cmsis\cm0plus\device_support\at32l021.h \
   ..\..\libraries\cmsis\cm0plus\core_support\core_cm0plus.h \

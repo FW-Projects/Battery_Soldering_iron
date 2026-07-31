@@ -41,6 +41,22 @@ void wk_gpio_config(void)
   gpio_init_type gpio_init_struct;
   gpio_default_para_init(&gpio_init_struct);
 
+  /* gpio input config */
+  gpio_init_struct.gpio_mode = GPIO_MODE_INPUT;
+  gpio_init_struct.gpio_pins = kEY1_PIN;
+  gpio_init_struct.gpio_pull = GPIO_PULL_UP;
+  gpio_init(kEY1_GPIO_PORT, &gpio_init_struct);
+
+  /* gpio output config */
+  gpio_bits_reset(GPIOA, LED_OUT_PIN | EN_PIN | GPIO_PINS_11 | GPIO_PINS_12);
+
+  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;
+  gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
+  gpio_init_struct.gpio_mode = GPIO_MODE_OUTPUT;
+  gpio_init_struct.gpio_pins = LED_OUT_PIN | EN_PIN | GPIO_PINS_11 | GPIO_PINS_12;
+  gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
+  gpio_init(GPIOA, &gpio_init_struct);
+
   /* gpio analog config */
   gpio_init_struct.gpio_mode = GPIO_MODE_ANALOG;
   gpio_init_struct.gpio_pins = GPIO_PINS_0 | GPIO_PINS_1;
@@ -48,15 +64,14 @@ void wk_gpio_config(void)
   gpio_init(GPIOF, &gpio_init_struct);
 
   gpio_init_struct.gpio_mode = GPIO_MODE_ANALOG;
-  gpio_init_struct.gpio_pins = GPIO_PINS_0 | GPIO_PINS_1 | GPIO_PINS_3 | GPIO_PINS_4 | GPIO_PINS_5 | 
-                               GPIO_PINS_6 | GPIO_PINS_7 | GPIO_PINS_8 | GPIO_PINS_9 | GPIO_PINS_10 | 
-                               GPIO_PINS_11 | GPIO_PINS_12 | GPIO_PINS_15;
+  gpio_init_struct.gpio_pins = GPIO_PINS_1 | GPIO_PINS_3 | GPIO_PINS_4 | GPIO_PINS_5 | GPIO_PINS_6 | 
+                               GPIO_PINS_8 | GPIO_PINS_9 | GPIO_PINS_15;
   gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
   gpio_init(GPIOA, &gpio_init_struct);
 
   gpio_init_struct.gpio_mode = GPIO_MODE_ANALOG;
-  gpio_init_struct.gpio_pins = GPIO_PINS_1 | GPIO_PINS_2 | GPIO_PINS_3 | GPIO_PINS_4 | GPIO_PINS_5 | 
-                               GPIO_PINS_6 | GPIO_PINS_7 | GPIO_PINS_8;
+  gpio_init_struct.gpio_pins = GPIO_PINS_1 | GPIO_PINS_2 | GPIO_PINS_3 | GPIO_PINS_4 | GPIO_PINS_6 | 
+                               GPIO_PINS_7 | GPIO_PINS_8;
   gpio_init_struct.gpio_pull = GPIO_PULL_NONE;
   gpio_init(GPIOB, &gpio_init_struct);
 }

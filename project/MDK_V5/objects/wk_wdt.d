@@ -1,4 +1,6 @@
-./objects/wk_wdt.o: ..\src\wk_wdt.c ..\inc\wk_wdt.h \
+./objects/wk_wdt.o: ..\src\wk_wdt.c \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_common.h \
+  RTE\_AT32L021K8U7_WorkBench\Pre_Include_Global.h ..\inc\wk_wdt.h \
   ..\inc\at32l021_wk_config.h \
   ..\..\libraries\cmsis\cm0plus\device_support\at32l021.h \
   ..\..\libraries\cmsis\cm0plus\core_support\core_cm0plus.h \

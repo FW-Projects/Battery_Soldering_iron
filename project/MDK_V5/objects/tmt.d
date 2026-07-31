@@ -1,4 +1,6 @@
-./objects/tmt.o: ..\system\tmt.c ..\system\tmt.h \
+./objects/tmt.o: ..\system\tmt.c \
+  D:\keil5.42\perf_counter-CMSIS-Pack\perfc_common.h \
+  RTE\_AT32L021K8U7_WorkBench\Pre_Include_Global.h ..\system\tmt.h \
   ..\..\libraries\cmsis\cm0plus\device_support\at32l021.h \
   ..\..\libraries\cmsis\cm0plus\core_support\core_cm0plus.h \
   ..\..\libraries\cmsis\cm0plus\device_support\system_at32l021.h \

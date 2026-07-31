@@ -79,6 +79,14 @@ extern "C" {
 //#define DMA1_CHANNEL5_PERIPHERAL_BASE_ADDR   0
 /* add user code end dma define */
 
+/* Private defines -------------------------------------------------------------*/
+#define LED_OUT_PIN    GPIO_PINS_7
+#define LED_OUT_GPIO_PORT    GPIOA
+#define EN_PIN    GPIO_PINS_10
+#define EN_GPIO_PORT    GPIOA
+#define kEY1_PIN    GPIO_PINS_5
+#define kEY1_GPIO_PORT    GPIOB
+
 /* exported functions ------------------------------------------------------- */
   /* system clock config. */
   void wk_system_clock_config(void);

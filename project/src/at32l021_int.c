@@ -34,6 +34,7 @@
 #include "Soldering_handle.h"
 #include "tmt.h"
 #include "wk_system.h"
+#include "perf_counter.h"
 
 /* add user code end private includes */
 
@@ -146,14 +147,28 @@ void SysTick_Handler(void)
 {
   /* add user code begin SysTick_IRQ 0 */
   static uint8_t pid_run_time = 10;
+  static uint16_t flink_time = 500;
+	
+	flink_time--;
+	if(!flink_time)
+	{
+		sFW_t.base.flink_flag = !sFW_t.base.flink_flag;
+		flink_time = 500;
+	}
+	
 	pid_run_time--;
   if (!pid_run_time)
   {
     tmr_channel_value_set(TMR3, TMR_SELECT_CHANNEL_3, 0);
-//    wk_delay_us(200);
-    pwm_control();
+	  
+	  if(sFW_t.base.switch_flag == OPEN)
+	  {
+		  delay_us(200);
+		pwm_control();
+	  }
+	  else if(sFW_t.base.switch_flag == CLOSE)
+		  sFW_t.base.pwm_out = 0x00;
     tmr_channel_value_set(TMR3, TMR_SELECT_CHANNEL_3, sFW_t.base.pwm_out);
-//	  tmr_channel_value_set(TMR3, TMR_SELECT_CHANNEL_3, 0);
     tmr_counter_enable(TMR3, TRUE);
     pid_run_time = 10;
   }
@@ -163,7 +178,6 @@ void SysTick_Handler(void)
 
   /* add user code begin SysTick_IRQ 1 */
   tmt.tick();
-	wk_timebase_handler();
   /* add user code end SysTick_IRQ 1 */
 }
 

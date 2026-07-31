@@ -52,13 +52,18 @@ void wk_adc1_init(void)
   /* add user code end adc1_init 1 */
 
   /* gpio--------------------------------------------------------------------*/
+  /* configure the IN0 pin */
+  gpio_init_struct.gpio_mode = GPIO_MODE_ANALOG;
+  gpio_init_struct.gpio_pins = GPIO_PINS_0;
+  gpio_init(GPIOA, &gpio_init_struct);
+
   /* configure the IN2 pin */
   gpio_init_struct.gpio_mode = GPIO_MODE_ANALOG;
   gpio_init_struct.gpio_pins = GPIO_PINS_2;
   gpio_init(GPIOA, &gpio_init_struct);
 
   /* config adc clock division */
-  crm_adc_clock_div_set(CRM_ADC_DIV_4);
+  crm_adc_clock_div_set(CRM_ADC_DIV_2);
 
   /* adc_settings------------------------------------------------------------------- */
   adc_base_default_para_init(&adc_base_struct);
@@ -76,7 +81,6 @@ void wk_adc1_init(void)
   adc_ordinary_conversion_trigger_set(ADC1, ADC12_ORDINARY_TRIG_SOFTWARE, TRUE);
 
   /* add user code begin adc1_init 2 */
-
   /* add user code end adc1_init 2 */
 
   adc_enable(ADC1, TRUE);

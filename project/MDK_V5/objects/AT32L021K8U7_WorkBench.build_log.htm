@@ -17,65 +17,83 @@ Library Manager: ArmAr.exe V6.23
 Hex Converter:   FromElf.exe V6.23
 CPU DLL:         SARMCM3.DLL V5.42.0.0
 Dialog DLL:      DARMCM1.DLL V1.19.6.0
-Target DLL:      Segger\JL2CM3.dll V2.99.45.0
+Target DLL:      CMSIS_AGDI.dll V1.33.22.0
 Dialog DLL:      TARMCM1.DLL V1.14.6.0
  
 <h2>Project:</h2>
 D:\AT32_project\Battery_Soldering_iron\project\MDK_V5\AT32L021K8U7_WorkBench.uvprojx
-Project File Date:  03/11/2026
+Project File Date:  07/22/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.23', folder: 'D:\keil5.42\ARM\ARMCLANG\Bin'
-Rebuild target 'AT32L021K8U7_WorkBench'
-compiling main.c...
-compiling wk_system.c...
-compiling wk_tmr.c...
-compiling at32l021_wk_config.c...
-compiling at32l021_tmr.c...
-compiling at32l021_wdt.c...
-compiling wk_wdt.c...
-compiling at32l021_crm.c...
-compiling at32l021_adc.c...
-compiling at32l021_debug.c...
-compiling at32l021_pwc.c...
-compiling wk_adc.c...
-compiling at32l021_gpio.c...
-compiling at32l021_int.c...
-compiling wk_gpio.c...
-compiling at32l021_flash.c...
-compiling at32l021_misc.c...
-compiling system_at32l021.c...
-compiling output_handle.c...
-compiling Soldering_handle.c...
-assembling startup_at32l021.s...
-compiling PID_operation.c...
-compiling tmt.c...
-compiling adc_filter.c...
-linking...
-Program Size: Code=9628 RO-data=252 RW-data=8 ZI-data=1912  
-FromELF: creating hex file...
+Build target 'AT32L021K8U7_WorkBench'
 After Build - User command #1: fromelf.exe --bin --output .\Listings\AT32L021K8U7_WorkBench.bin .\objects\AT32L021K8U7_WorkBench.axf
 After Build - User command #2: C:\Users\Administrator\Desktop\keil5_disp_size_bar.exe
 ram:
   RW_IRAM1 :0x20000000
-    9.00 KB :|¡ö¡ö¡ö¡ö________________|   20.83 % (    1.88 KB /     9.00 KB) [7296 B]
+    9.00 KB :|¡ö¡ö¡ö¡ö¡ö¡ö¡ö_____________|   35.85 % (    3.23 KB /     9.00 KB) [5912 B]
 flash:
   ER_IROM1 :0x8000000
-   64.00 KB :|¡ö¡ö¡ö_________________|   15.08 % (    9.65 KB /    64.00 KB) [55656 B]
+   64.00 KB :|¡ö¡ö¡ö¡ö________________|   22.58 % (   14.45 KB /    64.00 KB) [50740 B]
 ".\objects\AT32L021K8U7_WorkBench.axf" - 0 Error(s), 0 Warning(s).
 
 <h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.2.0.pack
+                ARM::CMSIS@6.2.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.1.1
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS-Compiler.2.1.0.pack
+                ARM::CMSIS-Compiler@2.1.0
+                CMSIS Compiler extensions for Arm Compiler, GCC, Clang, and IAR Compiler
+   * Component: CORE Version: 1.1.0
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS-View.1.2.0.pack
+                ARM::CMSIS-View@1.2.0
+                Debugger visualization of software events and statistics
+   * Component: Event Recorder Variant: DAP Version: 1.6.0
 
 Package Vendor: ArteryTek
                 
                 ArteryTek::AT32L021_DFP@2.0.7
                 ArteryTek AT32L0 Series Device Support,Drivers
 
+Package Vendor: GorgonMeducer
+                https://raw.githubusercontent.com/GorgonMeducer/perf_counter/CMSIS-Pack/cmsis-pack/GorgonMeducer.perf_counter.9.9.9.pack
+                GorgonMeducer::perf_counter@9.9.9
+                A dedicated performance counter mainly for micro-controllers. For Cortex-M processors, the `perf_counter` uses the SysTick by default. It shares the SysTick with users' original SysTick functions without interfering with them. This library brings new functionalities, such as performance counter, `perfc_delay_us()`, `perfc_delay_ms()` and implements `clock()` defined in `time.h`. It provides a template for porting the `perf_counter` to different architectures or using a different Timer instead of SysTick in Cortex-M processors.
+   * Component: Core Variant: Source Version: 2.5.2
+
 <h2>Collection of Component include folders:</h2>
+  ./RTE/CMSIS-View
+  ./RTE/_AT32L021K8U7_WorkBench
+  D:/keil5.42/ARM/CMSIS-View/1.2.0/EventRecorder/Include
+  D:/keil5.42/ARM/CMSIS/6.2.0/CMSIS/Core/Include
   D:/keil5.42/ArteryTek/AT32L021_DFP/2.0.7/Device/Include
+  D:/keil5.42/perf_counter-CMSIS-Pack
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:01
+
+   * Component: ARM::CMSIS-Compiler:CORE@1.1.0
+      Source file:   source/armcc/retarget_io.c
+
+   * Component: ARM::CMSIS-View:Event Recorder&DAP@1.6.0
+      Source file:   EventRecorder/Source/EventRecorder.c
+      Include file:  EventRecorder/Config/EventRecorderConf.h
+      Include file:  EventRecorder/Include/EventRecorder.h
+
+   * Component: ARM::CMSIS:CORE@6.1.1
+
+   * Component: GorgonMeducer::Utilities:perf_counter:Core&Source@2.5.2
+      Source file:   perfc_port_default.c
+      Source file:   perf_counter.c
+      Include file:  perf_counter.h
+      Source file:   systick_wrapper_gnu.s
+Build Time Elapsed:  00:00:00
 </pre>
 </body>
 </html>
